@@ -12,7 +12,6 @@ map('n', '<Leader>v', ':<C-u>vs\n', { noremap = true })
 -- close window
 map('n', '<Leader>w', ':<C-u>w\n', { noremap = true })
 map('n', '<Leader>q', ':<C-u>q\n', { noremap = true })
-map('n', '<Leader>wq', ':<C-u>wq\n', { noremap = true })
 
 -- open terminal
 map('n', '<Leader>tt', ':terminal\n', { noremap = true })
