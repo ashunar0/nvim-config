@@ -16,5 +16,6 @@ end
 -- ===== ターミナル Neovim 用 =====
 require("base")
 require("keymaps")
+require("ime")
 require("config.lazy")
 
