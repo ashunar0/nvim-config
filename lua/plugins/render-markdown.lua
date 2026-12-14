@@ -13,6 +13,9 @@ return {
       vim.api.nvim_set_hl(0, "RenderMarkdownH" .. i, { fg = fg, bold = true })
     end
 
+    -- コードブロックの背景を本文の黒に近づける
+    vim.api.nvim_set_hl(0, "RenderMarkdownCode", { bg = "#1D1C19" }) -- dragonBlack2
+
     require("render-markdown").setup({
       preset = "obsidian",
       heading = {

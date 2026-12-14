@@ -13,6 +13,10 @@ return {
         transparent = false, -- 透明にしたいなら true
         dimInactive = false,
         terminalColors = true,
+        colors = {
+          -- 行番号の列を本文と同じ背景にする
+          theme = { all = { ui = { bg_gutter = "none" } } },
+        },
       })
 
       -- vim.cmd("colorscheme kanagawa-wave")

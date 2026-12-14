@@ -31,5 +31,6 @@ require("lazy").setup({
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
-  checker = { enabled = true },
+  -- 起動時のお知らせは出さない。更新は :Lazy で確認する
+  checker = { enabled = true, notify = false },
 })
