@@ -15,6 +15,7 @@ return {
   },
   config = function()
     require("obsidian").setup({
+      legacy_commands = false,
       workspaces = {
         {
           name = "brain",
