@@ -6,11 +6,10 @@ return {
     "nvim-tree/nvim-web-devicons",
   },
   config = function()
-    -- Kanagawa-wave に合う控えめな統一背景色
-    local bg = "#2A2A37" -- sumiInk4 (kanagawa の少し明るい背景)
-    local fg = "#DCD7BA" -- fujiWhite
+    -- 見出しは背景を塗らず、kanagawa-dragon の暖色の文字で示す
+    local fg = "#c4b28a" -- dragonYellow
     for i = 1, 6 do
-      vim.api.nvim_set_hl(0, "RenderMarkdownH" .. i .. "Bg", { bg = bg })
+      vim.api.nvim_set_hl(0, "RenderMarkdownH" .. i .. "Bg", {})
       vim.api.nvim_set_hl(0, "RenderMarkdownH" .. i, { fg = fg, bold = true })
     end
 
