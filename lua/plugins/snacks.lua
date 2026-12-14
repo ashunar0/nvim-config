@@ -1,3 +1,26 @@
+-- ダッシュボードに出すショートカット（表示用）
+local shortcuts = {
+  { icon = "\u{f002}", desc = "Find", key = "f" },
+  { icon = "\u{f0f6}", desc = "Grep", key = "g" },
+  { icon = "\u{f013}", desc = "Config", key = "c" },
+  { icon = "\u{f04b2}", desc = "Lazy", key = "u" },
+  { icon = "\u{f08b}", desc = "Quit", key = "q" },
+}
+
+-- 「 Find[f]   Grep[g] ...」の 1 行を組み立てる
+local function shortcut_line()
+  local text = {}
+  for i, s in ipairs(shortcuts) do
+    if i > 1 then
+      table.insert(text, { "   " })
+    end
+    table.insert(text, { s.icon .. " ", hl = "SnacksDashboardIcon" })
+    table.insert(text, { s.desc, hl = "SnacksDashboardDesc" })
+    table.insert(text, { "[" .. s.key .. "]", hl = "SnacksDashboardKey" })
+  end
+  return text
+end
+
 return {
   "folke/snacks.nvim",
   priority = 1000,
@@ -15,22 +38,21 @@ return {
 ██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║
 ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
 ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝]],
-        keys = {
-          { icon = " ", key = "f", desc = "Find", action = ":Telescope find_files" },
-          { icon = " ", key = "g", desc = "Grep", action = ":Telescope live_grep" },
-          { icon = " ", key = "c", desc = "Config", action = ":Telescope find_files cwd=~/.config/nvim" },
-          { icon = "󰒲 ", key = "u", desc = "Lazy", action = ":Lazy" },
-          { icon = " ", key = "q", desc = "Quit", action = ":qa" },
-        },
       },
       sections = {
         { section = "header" },
-        { section = "keys", gap = 1, padding = 2 },
+        -- ショートカットは横一列に見せる。キー自体は下の hidden の項目で割り当てる
+        { text = shortcut_line(), align = "center", padding = 2 },
+        { key = "f", action = ":Telescope find_files", hidden = true },
+        { key = "g", action = ":Telescope live_grep", hidden = true },
+        { key = "c", action = ":Telescope find_files cwd=~/.config/nvim", hidden = true },
+        { key = "u", action = ":Lazy", hidden = true },
+        { key = "q", action = ":qa", hidden = true },
         -- 起動したディレクトリの中で最近開いたファイル
-        { icon = " ", title = "Recent files", section = "recent_files", cwd = true, limit = 8, indent = 2, padding = 2 },
+        { icon = "\u{f15b} ", title = "Recent files", section = "recent_files", cwd = true, limit = 8, indent = 2, padding = 2 },
         -- 最近開いたファイルから見つけた git リポジトリ。選ぶとそこに移ってファイル検索を開く
         {
-          icon = " ",
+          icon = "\u{f07b} ",
           title = "Recent projects",
           section = "projects",
           limit = 5,
