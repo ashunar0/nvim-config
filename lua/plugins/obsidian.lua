@@ -26,7 +26,7 @@ return {
         folder = "daily/2026",
         date_format = "%Y-%m-%d",
       },
-      preferred_link_style = "wiki",
+      link = { style = "wiki" },
       new_notes_location = "current_dir",
       -- render-markdown.nvim が UI を担当するので無効化
       ui = { enable = false },
