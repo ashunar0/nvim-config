@@ -24,6 +24,42 @@ return {
       },
     })
 
+    -- TypeScript 7 以上は tsserver がなく、ts_ls では動かない。代わりに TypeScript 本体に入っている LSP（tsc）を使う。
+    -- どちらを使うかは、プロジェクトに入っている TypeScript のバージョンで決める
+    local function uses_ts7(root)
+      local file = io.open(vim.fs.joinpath(root, "node_modules/typescript/package.json"))
+      if not file then
+        return false
+      end
+      local version = vim.version.parse(vim.json.decode(file:read("*a")).version)
+      file:close()
+      return version ~= nil and version.major >= 7
+    end
+    local find_root = vim.lsp.config.ts_ls.root_dir
+    vim.lsp.config("ts_ls", {
+      root_dir = function(bufnr, on_dir)
+        find_root(bufnr, function(root)
+          if not uses_ts7(root) then
+            on_dir(root)
+          end
+        end)
+      end,
+    })
+    vim.lsp.config("tsc", {
+      cmd = function(dispatchers, config)
+        local tsc = vim.fs.joinpath(config.root_dir, "node_modules/.bin/tsc")
+        return vim.lsp.rpc.start({ tsc, "--lsp", "--stdio" }, dispatchers)
+      end,
+      root_dir = function(bufnr, on_dir)
+        find_root(bufnr, function(root)
+          if uses_ts7(root) then
+            on_dir(root)
+          end
+        end)
+      end,
+    })
+    vim.lsp.enable("tsc")
+
     require("mason-lspconfig").setup(opts)
 
     -- Neovim に最初からある LSP のキー（K で説明、grn で名前の変更、gra で修正候補、grr で参照一覧）に、
