@@ -1,6 +1,8 @@
 return {
   "obsidian-nvim/obsidian.nvim",
   version = "*",
+  -- vault がない Mac では読み込まない（読み込むと md を開いたときにエラーになる）
+  cond = vim.fn.isdirectory(vim.fn.expand("~/brain")) == 1,
   ft = { "markdown" },
   dependencies = {
     "nvim-lua/plenary.nvim",
