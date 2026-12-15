@@ -9,6 +9,7 @@ opt.encoding = 'utf-8'
 opt.number = true
 opt.clipboard = "unnamedplus"
 opt.list = true
+opt.listchars = { tab = "  ", trail = "-", nbsp = "+" } -- タブは空白で表示する
 opt.expandtab = true
 opt.tabstop = 2
 opt.shiftwidth = 2
